@@ -1,0 +1,620 @@
+{
+  "Name": "GB.Telemetry",
+  "Version": "26.11.12.0",
+  "Author": "BOHICA Media Group",
+  "Actions": [
+    {
+      "Name": "Open GB.Telemetry",
+      "UUID": "io.gb.telemetry.open-profile",
+      "Icon": "imgs/actions/open-profile/icon",
+      "Tooltip": "Opens the GB.Telemetry page on this Stream Deck. The first time, the app may ask you to install that profile.",
+      "PropertyInspectorPath": "ui/launcher.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/open-profile/key",
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "Name": "Back",
+      "UUID": "io.gb.telemetry.back",
+      "Icon": "imgs/actions/back/icon",
+      "Tooltip": "Returns to the profile that was open before GB.Telemetry.",
+      "PropertyInspectorPath": "ui/back.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/back/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "CPU Usage",
+      "UUID": "io.gb.telemetry.cpu",
+      "Icon": "imgs/actions/cpu/icon",
+      "Tooltip": "Processor time, as a percent of all cores.",
+      "PropertyInspectorPath": "ui/plain.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/cpu/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "CPU Temp",
+      "UUID": "io.gb.telemetry.cpu-temp",
+      "Icon": "imgs/actions/cpu-temp/icon",
+      "Tooltip": "CPU package temperature. Fahrenheit unless the global unit is °C.",
+      "PropertyInspectorPath": "ui/temp.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/cpu-temp/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU Usage",
+      "UUID": "io.gb.telemetry.gpu",
+      "Icon": "imgs/actions/gpu/icon",
+      "Tooltip": "NVIDIA GPU utilization. GPU 0 unless you pick another.",
+      "PropertyInspectorPath": "ui/gpu.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/gpu/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU Temp",
+      "UUID": "io.gb.telemetry.gpu-temp",
+      "Icon": "imgs/actions/gpu-temp/icon",
+      "Tooltip": "NVIDIA GPU temperature. Fahrenheit unless the global unit is °C.",
+      "PropertyInspectorPath": "ui/gpu-temp.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/gpu-temp/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU Fan",
+      "UUID": "io.gb.telemetry.gpu-fan",
+      "Icon": "imgs/actions/gpu-fan/icon",
+      "Tooltip": "NVIDIA fan speed as a percent, from nvidia-smi.",
+      "PropertyInspectorPath": "ui/gpu.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/gpu-fan/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "VRAM",
+      "UUID": "io.gb.telemetry.vram",
+      "Icon": "imgs/actions/vram/icon",
+      "Tooltip": "GPU memory in use, from nvidia-smi. Separate from the RAM key.",
+      "PropertyInspectorPath": "ui/gpu.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/vram/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU Power",
+      "UUID": "io.gb.telemetry.gpu-power",
+      "Icon": "imgs/actions/gpu-power/icon",
+      "Tooltip": "NVIDIA board power. Uses the instantaneous draw when the driver reports it.",
+      "PropertyInspectorPath": "ui/gpu.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/gpu-power/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "FPS",
+      "UUID": "io.gb.telemetry.fps",
+      "Icon": "imgs/actions/fps/icon",
+      "Tooltip": "Frames per second of the focused app, from PresentMon. The plugin does not ship PresentMon.",
+      "PropertyInspectorPath": "ui/fps.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/fps/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU Clock",
+      "UUID": "io.gb.telemetry.gpu-clock",
+      "Icon": "imgs/actions/gpu-clock/icon",
+      "Tooltip": "NVIDIA shader clock.",
+      "PropertyInspectorPath": "ui/gpu.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/gpu-clock/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "RAM",
+      "UUID": "io.gb.telemetry.ram",
+      "Icon": "imgs/actions/ram/icon",
+      "Tooltip": "System memory in use. Separate from the VRAM key.",
+      "PropertyInspectorPath": "ui/plain.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/ram/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Disk Free",
+      "UUID": "io.gb.telemetry.disk-free",
+      "Icon": "imgs/actions/disk-free/icon",
+      "Tooltip": "Free space on one drive letter. Each letter can be its own key.",
+      "PropertyInspectorPath": "ui/disk.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/disk-free/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Disk Activity",
+      "UUID": "io.gb.telemetry.disk-activity",
+      "Icon": "imgs/actions/disk-activity/icon",
+      "Tooltip": "Read and write rate on one drive letter. Each letter can be its own key.",
+      "PropertyInspectorPath": "ui/disk.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/disk-activity/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Download",
+      "UUID": "io.gb.telemetry.net-down",
+      "Icon": "imgs/actions/net-down/icon",
+      "Tooltip": "Network download, megabits per second.",
+      "PropertyInspectorPath": "ui/plain.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/net-down/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Upload",
+      "UUID": "io.gb.telemetry.net-up",
+      "Icon": "imgs/actions/net-up/icon",
+      "Tooltip": "Network upload, megabits per second.",
+      "PropertyInspectorPath": "ui/plain.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/net-up/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Ping",
+      "UUID": "io.gb.telemetry.ping",
+      "Icon": "imgs/actions/ping/icon",
+      "Tooltip": "Round trip to a listed address. Default is 8.8.8.8 every 30 seconds.",
+      "PropertyInspectorPath": "ui/ping.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/ping/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "IP Address",
+      "UUID": "io.gb.telemetry.ip-address",
+      "Icon": "imgs/actions/ip-address/icon",
+      "Tooltip": "Public WAN above the LAN address of the chosen adapter.",
+      "PropertyInspectorPath": "ui/ip.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/ip-address/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Uptime",
+      "UUID": "io.gb.telemetry.uptime",
+      "Icon": "imgs/actions/uptime/icon",
+      "Tooltip": "Time since the last boot.",
+      "PropertyInspectorPath": "ui/plain.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/uptime/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Top Process",
+      "UUID": "io.gb.telemetry.top-process",
+      "Icon": "imgs/actions/top-process/icon",
+      "Tooltip": "The process using the most CPU.",
+      "PropertyInspectorPath": "ui/plain.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/top-process/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "CPU Package Temp",
+      "UUID": "io.gb.telemetry.cpu-package-temp",
+      "Icon": "imgs/actions/cpu-package-temp/icon",
+      "Tooltip": "Kept for keys already placed as CPU Package Temp. The key shows CPU Temp. Hidden from the action list.",
+      "PropertyInspectorPath": "ui/temp.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/cpu-package-temp/key",
+          "ShowTitle": false
+        }
+      ],
+      "VisibleInActionsList": false
+    },
+    {
+      "Name": "CPU Core Temps",
+      "UUID": "io.gb.telemetry.cpu-core-temps",
+      "Icon": "imgs/actions/cpu-core-temps/icon",
+      "Tooltip": "Hottest core and the average core temperature from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-temp.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/cpu-core-temps/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "CPU Power",
+      "UUID": "io.gb.telemetry.cpu-power",
+      "Icon": "imgs/actions/cpu-power/icon",
+      "Tooltip": "CPU package power in watts from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/cpu-power/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "CPU Clock",
+      "UUID": "io.gb.telemetry.cpu-clock",
+      "Icon": "imgs/actions/cpu-clock/icon",
+      "Tooltip": "Average and max effective CPU clock from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/cpu-clock/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Fan Speed",
+      "UUID": "io.gb.telemetry.fan-rpm",
+      "Icon": "imgs/actions/fan-rpm/icon",
+      "Tooltip": "Motherboard fan or pump speed in RPM from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-fan.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/fan-rpm/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Drive Temp",
+      "UUID": "io.gb.telemetry.drive-temp",
+      "Icon": "imgs/actions/drive-temp/icon",
+      "Tooltip": "SSD, NVMe, or HDD temperature from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-drive-temp.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/drive-temp/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Drive Health",
+      "UUID": "io.gb.telemetry.drive-health",
+      "Icon": "imgs/actions/drive-health/icon",
+      "Tooltip": "Drive life remaining, or wear, from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-drive.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/drive-health/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Motherboard Temp",
+      "UUID": "io.gb.telemetry.board-temp",
+      "Icon": "imgs/actions/board-temp/icon",
+      "Tooltip": "A motherboard temperature sensor from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-board.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/board-temp/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Voltage",
+      "UUID": "io.gb.telemetry.voltage",
+      "Icon": "imgs/actions/voltage/icon",
+      "Tooltip": "A voltage rail from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-voltage.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/voltage/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU Hot Spot",
+      "UUID": "io.gb.telemetry.gpu-hotspot",
+      "Icon": "imgs/actions/gpu-hotspot/icon",
+      "Tooltip": "GPU hot spot temperature from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-temp.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/gpu-hotspot/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "GPU Memory Temp",
+      "UUID": "io.gb.telemetry.gpu-mem-temp",
+      "Icon": "imgs/actions/gpu-mem-temp/icon",
+      "Tooltip": "GPU memory temperature from LibreHardwareMonitor.",
+      "PropertyInspectorPath": "ui/lhm-temp.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/gpu-mem-temp/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "System Stat",
+      "UUID": "io.gb.telemetry.system-stat",
+      "Icon": "imgs/actions/system-stat/icon",
+      "Tooltip": "Kept so keys from 26.11.2 still open. Hidden from the action list.",
+      "PropertyInspectorPath": "ui/system-stat.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "DisableCaching": true,
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "imgs/actions/system-stat/key",
+          "ShowTitle": false
+        }
+      ],
+      "VisibleInActionsList": false
+    }
+  ],
+  "Category": "GB.Telemetry",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "CodePath": "bin/plugin.js",
+  "Description": "System stats for a Stream Deck + XL on Windows with an NVIDIA GPU. One action per stat.",
+  "Icon": "imgs/plugin/marketplace",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "UUID": "io.gb.telemetry",
+  "Profiles": [
+    {
+      "Name": "profiles/gb-telemetry-plus-xl",
+      "DeviceType": 13,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true,
+      "AutoInstall": true
+    },
+    {
+      "Name": "profiles/gb-telemetry-xl",
+      "DeviceType": 2,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true,
+      "AutoInstall": true
+    }
+  ]
+}

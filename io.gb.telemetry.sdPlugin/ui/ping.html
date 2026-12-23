@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+  <head lang="en">
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #15202b;
+        color: #e7e9ea;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      #notice {
+        display: none;
+        margin: 12px 16px 0;
+        color: #f4d27a;
+        font-size: 12px;
+      }
+      #interval-readout, #label-note {
+        margin: 0 16px 8px;
+        color: #8b98a5;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      #interval-readout {
+        color: #e7e9ea;
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+      }
+      #lhm-title { font-weight: 700; margin-bottom: 4px; }
+      #lhm-status { margin-top: 6px; color: #d7dee6; font-weight: 700; }
+      #lhm-link, #fps-link {
+        margin-top: 8px;
+        background: #0c73b8;
+        color: #ffffff;
+        border: 0;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-weight: 700;
+      }
+      #fps-title { font-weight: 700; margin-bottom: 4px; }
+      #fps-status { margin-top: 6px; color: #d7dee6; font-weight: 700; }
+      #fps-when {
+        margin: 12px 16px 4px;
+        color: #e7e9ea;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      #fps-when p { margin: 0 0 8px; }
+      #fps-command {
+        user-select: all;
+        background: #1e2732;
+        color: #e7e9ea;
+        padding: 8px;
+        border-radius: 8px;
+        white-space: pre-wrap;
+        font-size: 12px;
+      }
+    </style>
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+  </head>
+  <body>
+    
+    <sdpi-item label="Label">
+      <sdpi-textfield id="label-field"></sdpi-textfield>
+    </sdpi-item>
+    <p id="label-note">Replaces the small label on the key after you pause. Leave this blank for the usual name.</p>
+
+
+
+
+
+    <sdpi-item label="Ping target">
+      <sdpi-select setting="pingTarget" default="8.8.8.8">
+        <option value="8.8.8.8">8.8.8.8 (Google)</option>
+<option value="8.8.4.4">8.8.4.4 (Google)</option>
+<option value="1.1.1.1">1.1.1.1 (Cloudflare)</option>
+<option value="9.9.9.9">9.9.9.9 (Quad9)</option>
+<option value="208.67.222.222">208.67.222.222 (OpenDNS)</option>
+<option value="94.140.14.14">94.140.14.14 (AdGuard)</option>
+      </sdpi-select>
+    </sdpi-item>
+    <sdpi-item label="Interval">
+      <sdpi-range setting="pingInterval" min="1" max="300" step="0.5" default="30"></sdpi-range>
+    </sdpi-item>
+    <p id="interval-readout">30 s</p>
+
+
+
+
+
+
+
+    <p id="notice"></p>
+    <sdpi-item label="Rule">
+      <span>Only the listed addresses can be pinged. The interval is how long the key keeps the last result.</span>
+    </sdpi-item>
+    <script>
+      (function () {
+        function client() {
+          return window.SDPIComponents && window.SDPIComponents.streamDeckClient;
+        }
+        function field(setting) {
+          return document.querySelector('[setting="' + setting + '"]');
+        }
+        function titleValue(el) {
+          if (!el) return "";
+          var inner = el.shadowRoot && el.shadowRoot.querySelector("input");
+          if (inner && typeof inner.value === "string") return inner.value;
+          return typeof el.value === "string" ? el.value : "";
+        }
+        function selectedValue(el) {
+          if (!el) return "";
+          var inner = el.shadowRoot && el.shadowRoot.querySelector("select, input");
+          if (inner && inner.value !== undefined && inner.value !== "") return inner.value;
+          if (typeof el.value === "string" && el.value !== "") return el.value;
+          return el.getAttribute("data-chosen") || "";
+        }
+        var applying = false;
+        function setOptions(el, options) {
+          if (!el) return;
+          var current = selectedValue(el);
+          var signature = options.map(function (item) {
+            return item.value + "\t" + item.label + "\t" + (item.disabled ? "1" : "0");
+          }).join("\n");
+          if (el.getAttribute("data-options") === signature) return;
+          el.setAttribute("data-options", signature);
+          el.replaceChildren();
+          options.forEach(function (item) {
+            var option = document.createElement("option");
+            option.value = item.value;
+            option.textContent = item.label;
+            option.disabled = Boolean(item.disabled);
+            el.appendChild(option);
+          });
+          if (current && Array.prototype.some.call(el.children, function (option) { return option.value === current; })) {
+            applying = true;
+            el.value = current;
+            el.setAttribute("data-chosen", current);
+            applying = false;
+          }
+        }
+        function labelEl() {
+          return document.getElementById("label-field");
+        }
+        function labelFocused(el) {
+          if (!el) return false;
+          if (document.activeElement === el) return true;
+          return Boolean(el.shadowRoot && el.shadowRoot.activeElement);
+        }
+        var labelTimer = null;
+        function sendLabel() {
+          var el = labelEl();
+          if (!el || applying) return;
+          push({ title: titleValue(el) });
+        }
+        function scheduleLabel() {
+          if (labelTimer) clearTimeout(labelTimer);
+          labelTimer = setTimeout(function () {
+            labelTimer = null;
+            sendLabel();
+          }, 400);
+        }
+        function flushLabel() {
+          if (labelTimer) clearTimeout(labelTimer);
+          labelTimer = null;
+          sendLabel();
+        }
+        function bindLabel() {
+          var el = labelEl();
+          if (!el || el.getAttribute("data-bound") === "1") return;
+          el.setAttribute("data-bound", "1");
+          el.addEventListener("input", function () { if (!applying) scheduleLabel(); });
+          el.addEventListener("valuechange", function () { if (!applying) scheduleLabel(); });
+          el.addEventListener("change", function () { if (!applying) flushLabel(); });
+          el.addEventListener("blur", function () { if (!applying) flushLabel(); });
+        }
+        function push(patch) {
+          var api = client();
+          if (!api || typeof api.send !== "function") return;
+          api.send("sendToPlugin", patch);
+        }
+        function bindSelect(setting) {
+          var el = field(setting);
+          if (!el || el.getAttribute("data-bound") === "1") return;
+          el.setAttribute("data-bound", "1");
+          function send() {
+            if (applying) return;
+            var value = setting === "title" ? titleValue(el) : selectedValue(el);
+            el.setAttribute("data-chosen", value);
+            var patch = {};
+            patch[setting] = value;
+            push(patch);
+          }
+          el.addEventListener("change", send);
+          el.addEventListener("valuechange", send);
+          el.addEventListener("input", send);
+        }
+        function apply(payload) {
+          if (!payload || typeof payload !== "object") return;
+          if (typeof payload.drive === "string" && payload.drive) {
+            var savedDrive = field("drive");
+            if (savedDrive) savedDrive.setAttribute("data-chosen", String(payload.drive).slice(0, 1).toUpperCase());
+          }
+          if (Array.isArray(payload.drives) && payload.drives.length) {
+            setOptions(field("drive"), payload.drives.map(function (disk) {
+              return {
+                value: disk.letter,
+                label: disk.letter + ":  " + disk.label + (disk.disabled ? "  (in use)" : ""),
+                disabled: disk.disabled
+              };
+            }));
+          }
+          if (Array.isArray(payload.adapters)) {
+            setOptions(field("lanAdapter"), [{ value: "", label: "Default route" }].concat(payload.adapters.map(function (adapter) {
+              return {
+                value: adapter.id,
+                label: adapter.name + " · " + adapter.ipv4 + (adapter.defaultRoute ? "  · default" : "")
+              };
+            })));
+          }
+          if (typeof payload.title === "string") {
+            var label = labelEl();
+            if (label && !labelFocused(label) && titleValue(label) !== payload.title) {
+              applying = true;
+              label.value = payload.title;
+              var labelInput = label.shadowRoot && label.shadowRoot.querySelector("input");
+              if (labelInput) labelInput.value = payload.title;
+              applying = false;
+            }
+          }
+          var note = document.getElementById("notice");
+          if (note) {
+            note.textContent = payload.notice || "";
+            note.style.display = payload.notice ? "block" : "none";
+          }
+          if (Array.isArray(payload.sensors)) {
+            setOptions(field("sensorId"), [{ value: "", label: "First detected" }].concat(payload.sensors.map(function (sensor) {
+              return { value: sensor.id, label: sensor.name };
+            })));
+          }
+          var status = document.getElementById("lhm-status");
+          var steps = document.getElementById("lhm-steps");
+          if (status) {
+            var port = payload.lhmPort || 8085;
+            var access = payload.lhmAccess;
+            if (!access && payload.lhmPresent === true) access = "ok";
+            if (!access && payload.lhmPresent === false) access = "off";
+            if (access === "ok") {
+              status.textContent = "LHM detected";
+              if (steps) steps.textContent = "";
+            } else if (access === "web-off") {
+              status.textContent = "LHM running — turn on Remote Web Server";
+              if (steps) steps.textContent = "Options → Remote Web Server → Run. Port " + port + ".";
+            } else if (access === "auth") {
+              status.textContent = "LHM web server asked for a password";
+              if (steps) steps.textContent = "Port " + port + " returned 401. Turn off Basic authentication under Options → Remote Web Server.";
+            } else if (access === "off") {
+              status.textContent = "LHM not detected";
+              if (steps) steps.textContent = "";
+            }
+          }
+          var fpsStatus = document.getElementById("fps-status");
+          if (fpsStatus && typeof payload.fpsStatus === "string") {
+            var labels = {
+              ok: "PresentMon running",
+              idle: "PresentMon running",
+              permission: "Needs permission",
+              missing: "PresentMon not detected",
+              off: "PresentMon not detected"
+            };
+            fpsStatus.textContent = labels[payload.fpsStatus] || "PresentMon not detected";
+          }
+        }
+        function formatInterval(seconds) {
+          var n = Number(seconds);
+          if (!isFinite(n)) n = 30;
+          n = Math.round(Math.min(300, Math.max(1, n)) * 2) / 2;
+          if (n < 60) return (n % 1 === 0 ? String(n) : n.toFixed(1)) + " s";
+          var minutes = Math.floor(n / 60);
+          var rem = Math.round((n - minutes * 60) * 2) / 2;
+          if (rem === 0) return minutes + " m";
+          return minutes + " m " + (rem % 1 === 0 ? String(rem) : rem.toFixed(1)) + " s";
+        }
+        function paintInterval() {
+          var range = document.querySelector('sdpi-range[setting="pingInterval"]');
+          var readout = document.getElementById("interval-readout");
+          if (!range || !readout) return;
+          var inner = range.shadowRoot && range.shadowRoot.querySelector("input");
+          var value = (inner && inner.value) || range.value || range.getAttribute("default") || "30";
+          readout.textContent = formatInterval(value);
+        }
+        function hook() {
+          var api = client();
+          if (!api || hook.done) return;
+          hook.done = true;
+          var bus = api.sendToPropertyInspector;
+          if (bus && typeof bus.subscribe === "function") {
+            bus.subscribe(function (event) { apply((event && event.payload) || event); });
+          }
+          ["stat", "drive", "gpuIndex", "lanAdapter", "pingTarget", "sensorId", "presentMonPath", "showFpsLow", "lhmPort"].forEach(bindSelect);
+          bindLabel();
+          if (labelEl()) push({ ready: true });
+          var link = document.getElementById("lhm-link");
+          if (link && link.getAttribute("data-bound") !== "1") {
+            link.setAttribute("data-bound", "1");
+            link.addEventListener("click", function () {
+              var api = client();
+              if (api && typeof api.send === "function") api.send("openUrl", { url: "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor" });
+            });
+          }
+          var fpsLink = document.getElementById("fps-link");
+          if (fpsLink && fpsLink.getAttribute("data-bound") !== "1") {
+            fpsLink.setAttribute("data-bound", "1");
+            fpsLink.addEventListener("click", function () {
+              var api = client();
+              if (api && typeof api.send === "function") api.send("openUrl", { url: "https://github.com/GameTechDev/PresentMon/releases" });
+            });
+          }
+          var range = field("pingInterval");
+          if (range && range.getAttribute("data-bound") !== "1") {
+            range.setAttribute("data-bound", "1");
+            function sendInterval() {
+              paintInterval();
+              push({ pingInterval: selectedValue(range) || range.getAttribute("default") || "30" });
+            }
+            range.addEventListener("input", paintInterval);
+            range.addEventListener("change", sendInterval);
+            range.addEventListener("valuechange", sendInterval);
+            paintInterval();
+          }
+          var unit = field("temperatureUnit");
+          if (unit && unit.getAttribute("data-bound") !== "1") {
+            unit.setAttribute("data-bound", "1");
+            function sendUnit() {
+              var value = selectedValue(unit);
+              if (value === "F" || value === "C") push({ temperatureUnit: value });
+            }
+            unit.addEventListener("change", sendUnit);
+            unit.addEventListener("valuechange", sendUnit);
+          }
+        }
+        document.addEventListener("DOMContentLoaded", hook);
+        var timer = setInterval(function () {
+          hook();
+          if (hook.done) clearInterval(timer);
+        }, 300);
+      })();
+    </script>
+  </body>
+</html>
